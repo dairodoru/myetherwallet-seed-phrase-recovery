@@ -5,3 +5,11 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from typing import Sequence
+
+from .recovery import (
+    RecoveryError,
+    find_missing_words,
+    load_wordlist,
+    repair_checksum,
+    validate_mnemonic,
