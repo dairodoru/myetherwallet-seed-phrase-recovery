@@ -13,3 +13,10 @@ from .recovery import (
     load_wordlist,
     repair_checksum,
     validate_mnemonic,
+)
+
+
+def _split_phrase(phrase: str) -> list[str]:
+    return [part for part in phrase.replace(",", " ").split() if part]
+
+
