@@ -20,3 +20,11 @@ def _split_phrase(phrase: str) -> list[str]:
     return [part for part in phrase.replace(",", " ").split() if part]
 
 
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="myetherwallet-seed-phrase",
+        description="Offline BIP39 checksum repair, missing-word search and wordlist validation.",
+    )
+    parser.add_argument("--wordlist", required=True, help="path to a BIP39 wordlist file")
+    parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
+    sub = parser.add_subparsers(dest="command", required=True)
