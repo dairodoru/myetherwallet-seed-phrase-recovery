@@ -28,3 +28,10 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--wordlist", required=True, help="path to a BIP39 wordlist file")
     parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    validate = sub.add_parser("validate", help="validate a mnemonic and its checksum")
+    validate.add_argument("phrase", help="space separated mnemonic words")
+
+    repair = sub.add_parser("repair", help="repair a broken checksum")
+    repair.add_argument("phrase", help="space separated mnemonic words")
+
