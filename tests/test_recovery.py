@@ -20,3 +20,10 @@ SAMPLE_WORDS = (
     "adapt", "add", "addict", "address", "adjust", "admit",
     "adult", "advance",
 )
+
+
+def sample_wordlist() -> Wordlist:
+    return Wordlist(SAMPLE_WORDS)
+
+
+def valid_twelve_word_phrase() -> list[str]:
