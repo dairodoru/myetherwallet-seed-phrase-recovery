@@ -5,3 +5,11 @@ caller as a path to a text file with one word per line, so no large lookup
 table is embedded in this package.
 """
 
+from __future__ import annotations
+
+import hashlib
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Iterable, Sequence
+
+BIP39_WORD_COUNTS = (12, 15, 18, 21, 24)
