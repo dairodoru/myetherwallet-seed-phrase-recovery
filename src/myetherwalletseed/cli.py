@@ -35,3 +35,11 @@ def _build_parser() -> argparse.ArgumentParser:
     repair = sub.add_parser("repair", help="repair a broken checksum")
     repair.add_argument("phrase", help="space separated mnemonic words")
 
+    missing = sub.add_parser("missing", help="search for one missing word marked with ?")
+    missing.add_argument("phrase", help="space separated mnemonic words with one ? marker")
+    missing.add_argument("--limit", type=int, default=16, help="maximum candidates to report")
+    return parser
+
+
+def _emit(payload: dict[str, object], as_json: bool) -> None:
+    if as_json:
