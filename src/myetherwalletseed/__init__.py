@@ -6,3 +6,12 @@ from .recovery import (
     RecoveryError,
     Wordlist,
     find_missing_words,
+    load_wordlist,
+    repair_checksum,
+    validate_mnemonic,
+)
+
+__all__ = [
+    "BIP39_WORD_COUNTS",
+    "ChecksumReport",
+    "RecoveryError",
