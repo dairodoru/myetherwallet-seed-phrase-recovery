@@ -43,3 +43,10 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def _emit(payload: dict[str, object], as_json: bool) -> None:
     if as_json:
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return
+    for key, value in payload.items():
+        if isinstance(value, list):
+            print(f"{key}:")
+            for item in value:
+                print(f"  - {item}")
