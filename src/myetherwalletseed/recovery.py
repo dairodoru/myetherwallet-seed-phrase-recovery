@@ -13,3 +13,10 @@ from pathlib import Path
 from typing import Iterable, Sequence
 
 BIP39_WORD_COUNTS = (12, 15, 18, 21, 24)
+_INDEX_BITS = 11
+
+
+class RecoveryError(ValueError):
+    """Raised when a mnemonic or wordlist cannot be processed."""
+
+
