@@ -27,3 +27,11 @@ def sample_wordlist() -> Wordlist:
 
 
 def valid_twelve_word_phrase() -> list[str]:
+    """Build a checksum-valid 12-word phrase from the sample wordlist."""
+    base = ["abandon"] * 11 + ["abandon"]
+    report = repair_checksum(base, sample_wordlist())
+    return list(report.words)
+
+
+class ValidateTests(unittest.TestCase):
+    def test_valid_phrase_passes_checksum(self) -> None:
