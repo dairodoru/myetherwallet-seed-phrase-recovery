@@ -1,0 +1,4 @@
+# Example configuration for offline seed phrase recovery
+wordlist_path: ./words.txt
+output_format: text
+missing_word_limit: 16
