@@ -20,3 +20,11 @@ class RecoveryError(ValueError):
     """Raised when a mnemonic or wordlist cannot be processed."""
 
 
+@dataclass(frozen=True)
+class Wordlist:
+    """An ordered BIP39 wordlist with index lookup."""
+
+    words: tuple[str, ...]
+
+    def __post_init__(self) -> None:
+        if not self.words:
