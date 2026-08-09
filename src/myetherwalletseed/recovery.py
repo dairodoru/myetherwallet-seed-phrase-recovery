@@ -28,3 +28,10 @@ class Wordlist:
 
     def __post_init__(self) -> None:
         if not self.words:
+            raise RecoveryError("wordlist is empty")
+        if len(set(self.words)) != len(self.words):
+            raise RecoveryError("wordlist contains duplicate entries")
+        for word in self.words:
+            if not word or word.strip() != word or word.lower() != word:
+                raise RecoveryError(f"invalid wordlist entry: {word!r}")
+
