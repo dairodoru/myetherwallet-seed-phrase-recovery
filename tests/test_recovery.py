@@ -35,3 +35,10 @@ def valid_twelve_word_phrase() -> list[str]:
 
 class ValidateTests(unittest.TestCase):
     def test_valid_phrase_passes_checksum(self) -> None:
+        wordlist = sample_wordlist()
+        phrase = valid_twelve_word_phrase()
+        report = validate_mnemonic(phrase, wordlist)
+        self.assertTrue(report.valid)
+        self.assertEqual(report.expected_checksum, report.actual_checksum)
+        self.assertEqual(len(report.entropy), 16)
+
