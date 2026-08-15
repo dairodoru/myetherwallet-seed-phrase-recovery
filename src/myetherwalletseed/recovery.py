@@ -35,3 +35,11 @@ class Wordlist:
             if not word or word.strip() != word or word.lower() != word:
                 raise RecoveryError(f"invalid wordlist entry: {word!r}")
 
+    def __len__(self) -> int:
+        return len(self.words)
+
+    def index_of(self, word: str) -> int:
+        try:
+            return self.words.index(word)
+        except ValueError as exc:
+            raise RecoveryError(f"word not in wordlist: {word!r}") from exc
