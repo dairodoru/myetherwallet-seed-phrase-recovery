@@ -14,3 +14,11 @@ Each archive contains a single self-contained executable plus the MIT license te
 
 ## Configuration
 
+The tool reads a BIP39 wordlist from a path you provide with `--wordlist`. Keep the wordlist file local; the utility never downloads one. Output can be human-readable or JSON via `--json`.
+
+| Option | Purpose |
+| --- | --- |
+| `--wordlist PATH` | Local BIP39 wordlist used to validate words and search candidates. |
+| `--json` | Emit a sorted JSON object instead of plain text. |
+| `--limit N` | Cap the number of missing-word candidates printed. |
+| `--quiet` | Suppress progress lines and print only the final result. |
