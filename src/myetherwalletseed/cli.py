@@ -50,3 +50,11 @@ def _emit(payload: dict[str, object], as_json: bool) -> None:
             print(f"{key}:")
             for item in value:
                 print(f"  - {item}")
+        else:
+            print(f"{key}: {value}")
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    try:
