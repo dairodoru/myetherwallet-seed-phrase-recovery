@@ -42,3 +42,10 @@ class ValidateTests(unittest.TestCase):
         self.assertEqual(report.expected_checksum, report.actual_checksum)
         self.assertEqual(len(report.entropy), 16)
 
+    def test_unknown_word_is_rejected(self) -> None:
+        wordlist = sample_wordlist()
+        phrase = valid_twelve_word_phrase()
+        phrase[0] = "zzzz"
+        with self.assertRaises(RecoveryError):
+            validate_mnemonic(phrase, wordlist)
+
