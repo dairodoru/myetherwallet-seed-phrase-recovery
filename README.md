@@ -22,3 +22,11 @@ The tool reads a BIP39 wordlist from a path you provide with `--wordlist`. Keep 
 | `--json` | Emit a sorted JSON object instead of plain text. |
 | `--limit N` | Cap the number of missing-word candidates printed. |
 | `--quiet` | Suppress progress lines and print only the final result. |
+
+The wordlist must contain one lowercase word per line, exactly as published for BIP39. Blank lines and lines beginning with `#` are ignored, so you can annotate a copy of the list without breaking parsing. If the file is missing, unreadable, or contains duplicate entries, the tool exits with a non-zero status and a single-line error on stderr rather than guessing.
+
+## Usage
+
+Validate a phrase:
+
+```
