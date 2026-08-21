@@ -43,3 +43,10 @@ class Wordlist:
             return self.words.index(word)
         except ValueError as exc:
             raise RecoveryError(f"word not in wordlist: {word!r}") from exc
+
+    def contains(self, word: str) -> bool:
+        return word in self.words
+
+
+@dataclass(frozen=True)
+class ChecksumReport:
