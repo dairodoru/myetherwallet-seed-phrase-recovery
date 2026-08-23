@@ -30,3 +30,11 @@ The wordlist must contain one lowercase word per line, exactly as published for 
 Validate a phrase:
 
 ```
+myetherwallet-seed-phrase --wordlist words.txt validate "abandon ability able about above absent absorb abstract absurd abuse access accident"
+```
+
+Repair a checksum or search for a missing word marked with `?`:
+
+```
+myetherwallet-seed-phrase --wordlist words.txt repair "abandon ability able about above absent absorb abstract absurd abuse access accident"
+myetherwallet-seed-phrase --wordlist words.txt missing "abandon ability able about above absent absorb abstract absurd abuse access ?"
