@@ -49,3 +49,10 @@ class ValidateTests(unittest.TestCase):
         with self.assertRaises(RecoveryError):
             validate_mnemonic(phrase, wordlist)
 
+    def test_wrong_word_count_is_rejected(self) -> None:
+        wordlist = sample_wordlist()
+        with self.assertRaises(RecoveryError):
+            validate_mnemonic(["abandon"] * 13, wordlist)
+
+
+class RepairTests(unittest.TestCase):
