@@ -56,3 +56,11 @@ class ValidateTests(unittest.TestCase):
 
 
 class RepairTests(unittest.TestCase):
+    def test_repair_fixes_broken_checksum(self) -> None:
+        wordlist = sample_wordlist()
+        broken = ["abandon"] * 11 + ["ability"]
+        before = validate_mnemonic(broken, wordlist)
+        self.assertFalse(before.valid)
+        repaired = repair_checksum(broken, wordlist)
+        self.assertTrue(repaired.valid)
+        self.assertTrue(validate_mnemonic(repaired.words, wordlist).valid)
