@@ -64,3 +64,10 @@ class RepairTests(unittest.TestCase):
         repaired = repair_checksum(broken, wordlist)
         self.assertTrue(repaired.valid)
         self.assertTrue(validate_mnemonic(repaired.words, wordlist).valid)
+        self.assertEqual(repaired.words[:11], tuple(broken[:11]))
+
+    def test_repair_is_idempotent_for_valid_phrase(self) -> None:
+        wordlist = sample_wordlist()
+        phrase = valid_twelve_word_phrase()
+        first = repair_checksum(phrase, wordlist)
+        second = repair_checksum(first.words, wordlist)
