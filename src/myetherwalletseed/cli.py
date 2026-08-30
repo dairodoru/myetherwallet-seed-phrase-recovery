@@ -58,3 +58,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
     try:
+        wordlist = load_wordlist(args.wordlist)
+        words = _split_phrase(args.phrase)
+        if args.command == "validate":
+            report = validate_mnemonic(words, wordlist)
+            _emit(report.as_dict(), args.json)
+            return 0 if report.valid else 1
+        if args.command == "repair":
