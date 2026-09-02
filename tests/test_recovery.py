@@ -71,3 +71,10 @@ class RepairTests(unittest.TestCase):
         phrase = valid_twelve_word_phrase()
         first = repair_checksum(phrase, wordlist)
         second = repair_checksum(first.words, wordlist)
+        self.assertEqual(first.words, second.words)
+
+
+class MissingWordTests(unittest.TestCase):
+    def test_missing_word_search_finds_original(self) -> None:
+        wordlist = sample_wordlist()
+        phrase = valid_twelve_word_phrase()
