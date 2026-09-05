@@ -38,3 +38,11 @@ Repair a checksum or search for a missing word marked with `?`:
 ```
 myetherwallet-seed-phrase --wordlist words.txt repair "abandon ability able about above absent absorb abstract absurd abuse access accident"
 myetherwallet-seed-phrase --wordlist words.txt missing "abandon ability able about above absent absorb abstract absurd abuse access ?"
+```
+
+Add `--json` to any command to pipe the result into another tool, and `--limit 5` to keep a missing-word search short when several candidates share a checksum. Phrases may be passed quoted on the command line or read from stdin with `-` so they never appear in your shell history.
+
+<img src="docs/images/myetherwallet-seed-windows-ccabc1.jpg" width="690" alt="Myetherwallet Seed Phrase Recovery Windows">
+
+| Linux | macOS |
+| --- | --- |
