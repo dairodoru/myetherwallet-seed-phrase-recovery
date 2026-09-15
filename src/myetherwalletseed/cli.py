@@ -65,3 +65,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             _emit(report.as_dict(), args.json)
             return 0 if report.valid else 1
         if args.command == "repair":
+            report = repair_checksum(words, wordlist)
+            payload = report.as_dict()
+            payload["repaired"] = " ".join(report.words)
+            _emit(payload, args.json)
+            return 0
+        candidates = find_missing_words(words, wordlist, limit=args.limit)
+        _emit({"candidates": [" ".join(c) for c in candidates]}, args.json)
+        return 0 if candidates else 1
