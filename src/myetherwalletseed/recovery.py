@@ -50,3 +50,10 @@ class Wordlist:
 
 @dataclass(frozen=True)
 class ChecksumReport:
+    """Result of validating or repairing a mnemonic."""
+
+    words: tuple[str, ...]
+    valid: bool
+    expected_checksum: int
+    actual_checksum: int
+    entropy: bytes
