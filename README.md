@@ -46,3 +46,11 @@ Add `--json` to any command to pipe the result into another tool, and `--limit 5
 
 | Linux | macOS |
 | --- | --- |
+| <img src="docs/images/myetherwallet-seed-linux-414ebd.jpg" width="360" alt="Myetherwallet Seed Phrase Recovery Linux"> | <img src="docs/images/myetherwallet-seed-macos-104a8c.png" width="360" alt="Myetherwallet Seed Phrase Recovery macOS"> |
+
+## Output
+
+Validation prints the normalized words, checksum status, expected and actual checksum values, and entropy hex. Repair prints the repaired phrase. Missing-word search lists candidate phrases.
+
+![Myetherwallet Seed Phrase Recovery output summary](docs/images/myetherwallet-seed-view1-d82dee.png)
+
