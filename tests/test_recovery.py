@@ -78,3 +78,11 @@ class MissingWordTests(unittest.TestCase):
     def test_missing_word_search_finds_original(self) -> None:
         wordlist = sample_wordlist()
         phrase = valid_twelve_word_phrase()
+        original_last = phrase[-1]
+        masked = phrase[:-1] + ["?"]
+        candidates = find_missing_words(masked, wordlist)
+        self.assertIn(tuple(phrase), candidates)
+        self.assertTrue(all(candidate[-1] == original_last for candidate in candidates if candidate == tuple(phrase)))
+
+    def test_missing_word_requires_single_marker(self) -> None:
+        wordlist = sample_wordlist()
