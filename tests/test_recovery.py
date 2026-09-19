@@ -86,3 +86,10 @@ class MissingWordTests(unittest.TestCase):
 
     def test_missing_word_requires_single_marker(self) -> None:
         wordlist = sample_wordlist()
+        phrase = valid_twelve_word_phrase()
+        with self.assertRaises(RecoveryError):
+            find_missing_words(phrase, wordlist)
+
+
+if __name__ == "__main__":
+    unittest.main()
