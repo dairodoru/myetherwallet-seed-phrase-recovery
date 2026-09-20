@@ -73,3 +73,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         candidates = find_missing_words(words, wordlist, limit=args.limit)
         _emit({"candidates": [" ".join(c) for c in candidates]}, args.json)
         return 0 if candidates else 1
+    except RecoveryError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
