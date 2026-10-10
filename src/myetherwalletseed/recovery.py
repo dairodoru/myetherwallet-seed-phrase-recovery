@@ -57,3 +57,11 @@ class ChecksumReport:
     expected_checksum: int
     actual_checksum: int
     entropy: bytes
+
+    def as_dict(self) -> dict[str, object]:
+        return {
+            "words": list(self.words),
+            "valid": self.valid,
+            "expected_checksum": self.expected_checksum,
+            "actual_checksum": self.actual_checksum,
+            "entropy_hex": self.entropy.hex(),
