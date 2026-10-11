@@ -54,3 +54,11 @@ Validation prints the normalized words, checksum status, expected and actual che
 
 ![Myetherwallet Seed Phrase Recovery output summary](docs/images/myetherwallet-seed-view1-d82dee.png)
 
+<details>
+<summary>Extended run view</summary>
+
+With `--json`, each command emits a sorted JSON object suitable for scripting. The `validate` command reports `words`, `checksum_ok`, `checksum_expected`, `checksum_actual`, and `entropy_hex`. The `repair` command reports the `repaired` phrase plus `checksum_ok`. The `missing` command reports a `candidates` list, each entry carrying the candidate phrase and its checksum status.
+
+Exit codes are stable across platforms: `0` for a valid or successfully repaired phrase, `1` for an invalid checksum or an empty candidate list, and `2` for usage or wordlist errors. Progress lines go to stderr so stdout stays machine-readable.
+
+</details>
