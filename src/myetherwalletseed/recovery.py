@@ -65,3 +65,10 @@ class ChecksumReport:
             "expected_checksum": self.expected_checksum,
             "actual_checksum": self.actual_checksum,
             "entropy_hex": self.entropy.hex(),
+        }
+
+
+def load_wordlist(path: str | Path) -> Wordlist:
+    """Load a wordlist from a text file, one word per line."""
+    source = Path(path)
+    if not source.is_file():
