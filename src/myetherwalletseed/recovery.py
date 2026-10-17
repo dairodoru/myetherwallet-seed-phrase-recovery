@@ -72,3 +72,11 @@ def load_wordlist(path: str | Path) -> Wordlist:
     """Load a wordlist from a text file, one word per line."""
     source = Path(path)
     if not source.is_file():
+        raise RecoveryError(f"wordlist file not found: {source}")
+    raw = source.read_text(encoding="utf-8").splitlines()
+    words = tuple(line.strip() for line in raw if line.strip())
+    if not words:
+        raise RecoveryError(f"wordlist file is empty: {source}")
+    return Wordlist(words)
+
+
