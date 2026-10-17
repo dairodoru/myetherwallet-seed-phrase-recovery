@@ -62,3 +62,11 @@ With `--json`, each command emits a sorted JSON object suitable for scripting. T
 Exit codes are stable across platforms: `0` for a valid or successfully repaired phrase, `1` for an invalid checksum or an empty candidate list, and `2` for usage or wordlist errors. Progress lines go to stderr so stdout stays machine-readable.
 
 </details>
+
+## Build from Source
+
+```
+pyproject.toml
+src/myetherwalletseed/__init__.py
+src/myetherwalletseed/recovery.py
+src/myetherwalletseed/cli.py
