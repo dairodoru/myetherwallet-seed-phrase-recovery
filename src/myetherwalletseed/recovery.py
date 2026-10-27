@@ -87,3 +87,10 @@ def normalize_words(words: Iterable[str]) -> tuple[str, ...]:
         raise RecoveryError("mnemonic is empty")
     return normalized
 
+
+def _checksum_bits(word_count: int) -> int:
+    if word_count not in BIP39_WORD_COUNTS:
+        allowed = ", ".join(str(n) for n in BIP39_WORD_COUNTS)
+        raise RecoveryError(f"unsupported word count {word_count}; expected one of {allowed}")
+    return word_count // 3
+
