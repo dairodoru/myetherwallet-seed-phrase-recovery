@@ -80,3 +80,10 @@ def load_wordlist(path: str | Path) -> Wordlist:
     return Wordlist(words)
 
 
+def normalize_words(words: Iterable[str]) -> tuple[str, ...]:
+    """Normalize a mnemonic into lowercase, whitespace-trimmed words."""
+    normalized = tuple(word.strip().lower() for word in words if word.strip())
+    if not normalized:
+        raise RecoveryError("mnemonic is empty")
+    return normalized
+
