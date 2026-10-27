@@ -70,3 +70,11 @@ pyproject.toml
 src/myetherwalletseed/__init__.py
 src/myetherwalletseed/recovery.py
 src/myetherwalletseed/cli.py
+tests/test_recovery.py
+```
+
+Run the test suite with `python3 -m unittest discover -s tests -v` and check syntax with `python3 -m compileall -q .`. Both use only the Python standard library, so no virtual environment or third-party package is needed. To produce a standalone executable, run `python3 -m zipapp src -o myetherwallet-seed-phrase -p "/usr/bin/env python3"` and mark the result executable.
+
+## Limitations
+
+Recovery is limited to BIP39 checksum repair and single missing-word search. It cannot recover phrases with multiple missing or unknown words, and it does not derive wallet addresses or sign transactions. Always keep your wordlist and phrases offline.
