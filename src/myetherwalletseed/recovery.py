@@ -94,3 +94,11 @@ def _checksum_bits(word_count: int) -> int:
         raise RecoveryError(f"unsupported word count {word_count}; expected one of {allowed}")
     return word_count // 3
 
+
+def _encode_indices(words: Sequence[str], wordlist: Wordlist) -> int:
+    value = 0
+    for word in words:
+        value = (value << _INDEX_BITS) | wordlist.index_of(word)
+    return value
+
+
