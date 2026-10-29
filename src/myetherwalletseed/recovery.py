@@ -102,3 +102,10 @@ def _encode_indices(words: Sequence[str], wordlist: Wordlist) -> int:
     return value
 
 
+def _split_entropy(value: int, word_count: int) -> tuple[bytes, int]:
+    checksum_bits = _checksum_bits(word_count)
+    total_bits = word_count * _INDEX_BITS
+    entropy_bits = total_bits - checksum_bits
+    entropy_value = value >> checksum_bits
+    actual_checksum = value & ((1 << checksum_bits) - 1)
+    entropy = entropy_value.to_bytes(entropy_bits // 8, "big")
