@@ -109,3 +109,11 @@ def _split_entropy(value: int, word_count: int) -> tuple[bytes, int]:
     entropy_value = value >> checksum_bits
     actual_checksum = value & ((1 << checksum_bits) - 1)
     entropy = entropy_value.to_bytes(entropy_bits // 8, "big")
+    return entropy, actual_checksum
+
+
+def _expected_checksum(entropy: bytes, checksum_bits: int) -> int:
+    digest = hashlib.sha256(entropy).digest()
+    top_bits = int.from_bytes(digest, "big") >> (256 - checksum_bits)
+    return top_bits
+
