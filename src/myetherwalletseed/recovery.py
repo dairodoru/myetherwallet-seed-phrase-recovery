@@ -117,3 +117,10 @@ def _expected_checksum(entropy: bytes, checksum_bits: int) -> int:
     top_bits = int.from_bytes(digest, "big") >> (256 - checksum_bits)
     return top_bits
 
+
+def _indices_to_words(value: int, word_count: int, wordlist: Wordlist) -> tuple[str, ...]:
+    mask = (1 << _INDEX_BITS) - 1
+    out: list[str] = []
+    for shift in range((word_count - 1) * _INDEX_BITS, -1, -_INDEX_BITS):
+        index = (value >> shift) & mask
+        if index >= len(wordlist):
