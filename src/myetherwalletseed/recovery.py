@@ -124,3 +124,11 @@ def _indices_to_words(value: int, word_count: int, wordlist: Wordlist) -> tuple[
     for shift in range((word_count - 1) * _INDEX_BITS, -1, -_INDEX_BITS):
         index = (value >> shift) & mask
         if index >= len(wordlist):
+            raise RecoveryError(f"word index {index} out of range for wordlist")
+        out.append(wordlist.words[index])
+    return tuple(out)
+
+
+def validate_mnemonic(words: Sequence[str], wordlist: Wordlist) -> ChecksumReport:
+    """Check word membership and the BIP39 checksum of a mnemonic."""
+    normalized = normalize_words(words)
