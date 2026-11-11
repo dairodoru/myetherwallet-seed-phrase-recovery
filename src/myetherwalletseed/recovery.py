@@ -132,3 +132,10 @@ def _indices_to_words(value: int, word_count: int, wordlist: Wordlist) -> tuple[
 def validate_mnemonic(words: Sequence[str], wordlist: Wordlist) -> ChecksumReport:
     """Check word membership and the BIP39 checksum of a mnemonic."""
     normalized = normalize_words(words)
+    word_count = len(normalized)
+    checksum_bits = _checksum_bits(word_count)
+    for word in normalized:
+        if not wordlist.contains(word):
+            raise RecoveryError(f"word not in wordlist: {word!r}")
+    value = _encode_indices(normalized, wordlist)
+    entropy, actual = _split_entropy(value, word_count)
