@@ -139,3 +139,10 @@ def validate_mnemonic(words: Sequence[str], wordlist: Wordlist) -> ChecksumRepor
             raise RecoveryError(f"word not in wordlist: {word!r}")
     value = _encode_indices(normalized, wordlist)
     entropy, actual = _split_entropy(value, word_count)
+    expected = _expected_checksum(entropy, checksum_bits)
+    return ChecksumReport(
+        words=normalized,
+        valid=actual == expected,
+        expected_checksum=expected,
+        actual_checksum=actual,
+        entropy=entropy,
