@@ -146,3 +146,11 @@ def validate_mnemonic(words: Sequence[str], wordlist: Wordlist) -> ChecksumRepor
         expected_checksum=expected,
         actual_checksum=actual,
         entropy=entropy,
+    )
+
+
+def repair_checksum(words: Sequence[str], wordlist: Wordlist) -> ChecksumReport:
+    """Rewrite the final word so the checksum matches the leading entropy."""
+    normalized = normalize_words(words)
+    word_count = len(normalized)
+    checksum_bits = _checksum_bits(word_count)
