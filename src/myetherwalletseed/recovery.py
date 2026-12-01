@@ -169,3 +169,10 @@ def repair_checksum(words: Sequence[str], wordlist: Wordlist) -> ChecksumReport:
 
 def find_missing_words(
     words: Sequence[str],
+    wordlist: Wordlist,
+    *,
+    limit: int = 16,
+) -> list[tuple[str, ...]]:
+    """Search for a single missing word (marked with ``?``) that restores checksum."""
+    normalized = normalize_words(words)
+    word_count = len(normalized)
