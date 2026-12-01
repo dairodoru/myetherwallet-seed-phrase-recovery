@@ -161,3 +161,11 @@ def repair_checksum(words: Sequence[str], wordlist: Wordlist) -> ChecksumReport:
     entropy, actual = _split_entropy(value, word_count)
     expected = _expected_checksum(entropy, checksum_bits)
     if actual == expected:
+        return ChecksumReport(normalized, True, expected, actual, entropy)
+    repaired_value = (int.from_bytes(entropy, "big") << checksum_bits) | expected
+    repaired = _indices_to_words(repaired_value, word_count, wordlist)
+    return ChecksumReport(repaired, True, expected, expected, entropy)
+
+
+def find_missing_words(
+    words: Sequence[str],
