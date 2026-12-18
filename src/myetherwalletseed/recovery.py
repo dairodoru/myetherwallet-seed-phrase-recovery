@@ -176,3 +176,11 @@ def find_missing_words(
     """Search for a single missing word (marked with ``?``) that restores checksum."""
     normalized = normalize_words(words)
     word_count = len(normalized)
+    _checksum_bits(word_count)
+    missing = [i for i, word in enumerate(normalized) if word in {"?", "_"}]
+    if len(missing) != 1:
+        raise RecoveryError("exactly one missing word marker ('?') is required")
+    slot = missing[0]
+    candidates: list[tuple[str, ...]] = []
+    for candidate in wordlist.words:
+        trial = list(normalized)
