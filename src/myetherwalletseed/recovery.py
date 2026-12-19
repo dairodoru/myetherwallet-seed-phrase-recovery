@@ -184,3 +184,10 @@ def find_missing_words(
     candidates: list[tuple[str, ...]] = []
     for candidate in wordlist.words:
         trial = list(normalized)
+        trial[slot] = candidate
+        report = validate_mnemonic(trial, wordlist)
+        if report.valid:
+            candidates.append(tuple(trial))
+            if len(candidates) >= limit:
+                break
+    return candidates
